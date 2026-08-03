@@ -1263,6 +1263,22 @@
         border-color: var(--ink);
       }
 
+.person-photo {
+  position: absolute;
+  inset: 0 0 96px;
+  width: 100%;
+  height: calc(100% - 96px);
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.person-info {
+  margin: 0 -28px -28px;
+  padding: 20px 28px 24px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+}
+      
       .person-info {
         position: relative;
         z-index: 2;
@@ -2382,9 +2398,29 @@
             <p class="reveal">Wir kümmern uns persönlich darum, dass Ihre Technik zuverlässig funktioniert und verständlich bleibt.</p>
           </div>
           <div class="team-grid">
-            <article class="person reveal"><div class="person-figure" aria-hidden="true"><span class="person-head"></span><span class="person-body"></span></div><div class="person-info"><strong>Moritz Bruckmeier</strong><span>Geschäftsführer</span></div></article>
-            <article class="person reveal"><div class="person-figure" aria-hidden="true"><span class="person-head"></span><span class="person-body"></span></div><div class="person-info"><strong>Elias Bruckmeier</strong><span>Geschäftsführer</span></div></article>
-          </div>
+           <article class="person reveal">
+  <img
+    class="person-photo"
+    src="moritz-bruckmeier.jpg"
+    alt="Moritz Bruckmeier, Geschäftsführer"
+  />
+  <div class="person-info">
+    <strong>Moritz Bruckmeier</strong>
+    <span>Geschäftsführer</span>
+  </div>
+</article>
+
+<article class="person reveal">
+  <img
+    class="person-photo"
+    src="elias-bruckmeier.jpg"
+    alt="Elias Bruckmeier, Geschäftsführer"
+  />
+  <div class="person-info">
+    <strong>Elias Bruckmeier</strong>
+    <span>Geschäftsführer</span>
+  </div>
+</article>
         </div>
       </section>
 
