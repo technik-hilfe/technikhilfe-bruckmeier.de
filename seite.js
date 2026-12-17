@@ -5,9 +5,18 @@ const printedPark = document.querySelector(".printed-park");
 const photo = document.querySelector(".photo-save");
 const seasons = ["winter", "fruehling", "sommer", "herbst"];
 
-function showSeason(season) {
-  park.src = season === "sommer" ? "assets/kurpark.svg" : `assets/kurpark-${season}.svg`;
+function setParkImage(src) {
+  park.src = src;
   printedPark.setAttribute("href", park.src);
+}
+
+function showSeason(season) {
+  // Bei einem fehlenden Einzelbild einmal auf die gemeinsame Zeichnung zurückgreifen.
+  park.onerror = () => {
+    park.onerror = null;
+    setParkImage(`assets/kurpark.svg#${season}`);
+  };
+  setParkImage(`assets/kurpark-${season}.svg?v=4`);
   photo.href = `assets/technikhilfe-${season}.jpg`;
 }
 
