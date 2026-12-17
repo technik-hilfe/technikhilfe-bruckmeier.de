@@ -52,6 +52,7 @@ const portrait = document.querySelector(".portrait");
 let travel = 0;
 function updateScroll() {
   highlightSection();
+  header.classList.toggle("scrolled", window.scrollY > 6);
   const progress = Math.min(1, Math.max(0, window.scrollY / 480));
   if (progress === travel) return;
   travel = progress;
