@@ -1,3 +1,29 @@
+// Erst die Jahreszeit wählen, dann für Zettel und Drucker dieselbe Bilddatei laden.
+const paper = document.querySelector(".illustrated");
+const park = paper.querySelector("img") || new Image(800, 490);
+const printedPark = document.querySelector(".printed-park");
+const photo = document.querySelector(".photo-save");
+const seasons = ["winter", "fruehling", "sommer", "herbst"];
+
+function showSeason(season) {
+  park.src = season === "sommer" ? "assets/kurpark.svg" : `assets/kurpark-${season}.svg`;
+  printedPark.setAttribute("href", park.src);
+  photo.href = `assets/technikhilfe-${season}.jpg`;
+}
+
+function showCurrentSeason() {
+  // Wechsel zum 1. März, Juni, September und Dezember nach Ortszeit.
+  const quarter = Math.floor((new Date().getMonth() + 1) % 12 / 3);
+  showSeason(seasons[quarter]);
+}
+
+park.alt = "";
+showCurrentSeason();
+paper.append(park);
+window.addEventListener("pageshow", event => {
+  if (event.persisted) showCurrentSeason();
+});
+
 const header = document.querySelector(".site-header");
 const nav = header.querySelector("nav");
 const menu = header.querySelector(".menu");
@@ -61,19 +87,6 @@ function updateScroll() {
 updateScroll();
 window.addEventListener("scroll", updateScroll, { passive: true });
 window.addEventListener("resize", updateScroll);
-
-// Der Kurpark wechselt zum 1. März, Juni, September und Dezember.
-const park = document.querySelector(".illustrated img");
-const printedPark = document.querySelector(".printed-park");
-const photo = document.querySelector(".photo-save");
-const seasons = ["winter", "fruehling", "sommer", "herbst"];
-const quarter = Math.floor((new Date().getMonth() + 1) % 12 / 3);
-function showSeason(season) {
-  park.src = "assets/kurpark.svg#" + season;
-  printedPark.setAttribute("href", park.src);
-  photo.href = `assets/technikhilfe-${season}.jpg`;
-}
-showSeason(seasons[quarter]);
 
 // Auf iPhone und iPad landet ein normaler Download in „Dateien“ statt in „Fotos“.
 const appleTouch = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
