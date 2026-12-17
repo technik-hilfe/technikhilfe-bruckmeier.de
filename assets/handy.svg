@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 200">
+  <defs>
+    <linearGradient id="case" x1="0" x2=".65" y1="0" y2="1">
+      <stop stop-color="#a6c4df"/><stop offset=".09" stop-color="#e0f6ff"/><stop offset=".19" stop-color="#627798"/><stop offset=".87" stop-color="#b2c7ee"/><stop offset=".95" stop-color="#6c8099"/><stop offset="1" stop-color="#243957"/>
+    </linearGradient>
+    <linearGradient id="sky" x2=".45" y2="1">
+      <stop stop-color="#92eaff"/><stop offset=".55" stop-color="#2388ff"/><stop offset="1" stop-color="#0536cf"/>
+    </linearGradient>
+    <linearGradient id="wave" x2=".25" y2="1">
+      <stop stop-color="#2ab8ff"/><stop offset=".58" stop-color="#1048f2"/><stop offset="1" stop-color="#151886"/>
+    </linearGradient>
+    <linearGradient id="shine" x2="1" y2=".6">
+      <stop stop-color="#dfffff"/><stop offset=".64" stop-color="#68cdff"/><stop offset="1" stop-color="#4982ff"/>
+    </linearGradient>
+    <clipPath id="pad"><rect width="100" height="136" rx="6"/></clipPath>
+    <clipPath id="phone"><rect width="54" height="110" rx="9"/></clipPath>
+    <filter id="blur" x="-30%" y="-150%" width="170%" height="400%"><feGaussianBlur stdDeviation="7"/></filter>
+  </defs>
+  <ellipse cx="135" cy="179" rx="80" ry="8" fill="#5281c9" opacity=".37" filter="url(#blur)"/>
+  <g transform="translate(49 35) rotate(-12)">
+    <rect x="-11" y="-8" width="119" height="152" rx="12" fill="url(#case)"/>
+    <rect x="-7" y="-7" width="114" height="150" rx="11" fill="#182945"/>
+    <g clip-path="url(#pad)">
+      <path fill="url(#sky)" d="M0 0h100v136H0z"/>
+      <path d="M-23 0c59 9 44 58 128 86v58H-23Z" fill="url(#shine)"/>
+      <path d="M-23 9C64 26 9 98 136 77v70H-30Z" fill="url(#wave)"/>
+      <path d="M-3 116C70 125 23 25 119 23v120H-4Z" fill="url(#sky)"/>
+      <path d="M-3 126c73 20 50-83 115-87v100H-3Z" fill="url(#wave)"/>
+    </g>
+  </g>
+  <g transform="translate(153 60) rotate(12)">
+    <rect x="-8" y="-5" width="69" height="121" rx="14" fill="url(#case)"/>
+    <rect x="-4" y="-4" width="63" height="119" rx="13" fill="#0d1d37"/>
+    <g clip-path="url(#phone)">
+      <path d="M0 0h54v110H0z" fill="url(#wave)"/>
+      <circle cx="18" cy="28" r="39" fill="url(#sky)"/>
+      <path d="M0 35C58 39 15 91 77 70v40H0Z" fill="url(#wave)"/>
+      <path d="M59 47C15 64 45 87 0 91v19h61Z" fill="url(#sky)"/>
+    </g>
+    <rect x="17" y="3" width="21" height="5" rx="2.5" fill="#0f1a37"/>
+    <path d="M17 106h20" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+</svg>

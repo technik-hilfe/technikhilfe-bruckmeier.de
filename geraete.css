@@ -1,0 +1,183 @@
+/* Die Geräte bleiben in Ruhe vollständig gezeichnet. Kurze Übergänge zurück
+   zum Ausgangsbild, längere Abläufe nur beim Auswählen eines Themas. */
+.device {
+  --soft: cubic-bezier(.2,.72,.28,1);
+  --settle: cubic-bezier(.21,.85,.35,1.12);
+}
+.device :is(.power, .account, .dock, .notification, .bubble, .leds, .lock, .web-preview) {
+  opacity: 0;
+  transition: opacity .16s, transform .22s var(--soft);
+}
+.screen-tint { opacity: .24; transition: opacity .32s; }
+.account { transform-origin: 77.5px 39px; transform: translateY(6px) scale(.8); }
+.dock { transform: translateY(14px); }
+.notification { transform: translateY(-7px); }
+.bubble { transform-origin: 168px 66px; transform: scale(.64); }
+.typing { opacity: 0; }
+.waves path { transform-origin: 134.5px 99px; }
+.feed { transition: transform .32s var(--soft); }
+.printout { transform: translateY(-92px); transition: transform .32s var(--soft); }
+.verified { transition: opacity .18s, transform .22s; transform-origin: 181px 128px; }
+.lock { transform-origin: 181px 131px; transform: scale(.75); }
+.shackle { transform-origin: 197px 126px; }
+.lock-check { stroke-dasharray: 1; }
+.web-pointer { transform-origin: 143px 96px; transition: transform .36s var(--soft); }
+
+/* Ein gemeinsamer Zustand: Beim Klicken nach einem Hover startet nichts doppelt. */
+.topic[open] .device,
+summary:focus-visible .device,
+summary.previewing .device {
+  & :is(.power, .account, .dock, .notification, .bubble, .leds, .lock, .web-preview) {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Computer: Licht, Anmeldung und Leiste kommen nacheinander. */
+  & .screen-tint { opacity: 0; }
+  & .account { transition: opacity .32s .1s, transform .48s .1s var(--settle); }
+  & .dock { transition: opacity .22s .28s, transform .42s .25s var(--soft); }
+  & .shine { animation: glass-pass .78s .06s ease-in-out; }
+
+  /* Handy: eine einzige kurze Nachricht. */
+  & .notification { transition-duration: .28s; }
+  & .bubble { transition: opacity .23s .12s, transform .4s .12s var(--settle); }
+  & .typing { animation: typing .52s .17s both; }
+  & .typing circle { animation: type-dot .28s .21s ease-in-out; }
+  & .typing circle:nth-child(2) { animation-delay: .29s; }
+  & .typing circle:nth-child(3) { animation-delay: .37s; }
+  & .bubble text { animation: greeting .23s .62s backwards; }
+
+  /* Router: erst die Verbindung, dann das Signal von innen nach außen. */
+  & .leds { animation: connect .52s steps(6) backwards; }
+  & .waves path { animation: transmit .62s .05s ease-in-out; }
+  & .waves path:nth-child(2) { animation-delay: .16s; }
+  & .waves path:nth-child(3) { animation-delay: .27s; }
+
+  /* Drucker: Einzug und Ausgabe teilen sich den Vorschub. */
+  & .feed, & .printout {
+    transition: transform .94s ease-in-out;
+    transition-timing-function: linear(0, .05 11%, .31 31%, .34 39%, .64 60%, .67 66%, .96 91%, 1);
+  }
+  & .feed { transform: translate(6px, 60px); }
+  & .printout { transform: none; transition-delay: .16s; }
+
+  /* Sicherheit: der Bügel rastet vor dem Häkchen ein. */
+  & .verified { opacity: 0; transform: scale(.72); }
+  & .lock { transition: opacity .2s .08s, transform .32s .08s var(--settle); }
+  & .shackle { animation: close-lock .28s .37s var(--settle) backwards; }
+  & .lock-check { animation: verify .28s .62s ease-out backwards; }
+
+  & .web-pointer { transform: translate(31px, 24px) scale(.69); }
+  & .web-preview { transition: opacity .3s .11s; }
+}
+
+@media (min-width: 561px) and (prefers-reduced-motion: no-preference) {
+  .topic[open] .device, summary:focus-visible .device, summary.previewing .device {
+    transform: translateY(-3%) rotate(-1.5deg);
+  }
+}
+@media (max-width: 560px) and (prefers-reduced-motion: no-preference) {
+  .topic[open] .device { transform: scale(1.12); }
+}
+
+@keyframes glass-pass { to { transform: translateX(265px); } }
+@keyframes typing { 0%, 75% { opacity: 1; } to { opacity: 0; } }
+@keyframes type-dot { 50% { transform: translateY(-5px); } }
+@keyframes greeting { from { opacity: 0; transform: translateY(4px); } }
+@keyframes connect { from { clip-path: inset(-6px 110% -6px -6px); } to { clip-path: inset(-6px); } }
+@keyframes transmit {
+  28% { opacity: .18; transform: scale(.86); }
+  78% { opacity: 1; transform: scale(1.05); }
+}
+@keyframes close-lock { from { transform: translateY(-10px) rotate(9deg); } }
+@keyframes verify { from { stroke-dashoffset: 1; } }
+
+/* Miniatur der Startseite. Fester Platz im offenen Fach: kein Verschieben
+   des Texts oder der Kontaktschaltflächen beim Wechsel zum Smartphone. */
+.site-demo {
+  order: -1;
+  flex: none;
+  width: min(32%, 360px);
+  height: auto;
+  aspect-ratio: 400 / 216;
+  filter: drop-shadow(0 5px 5px #20488224);
+  pointer-events: none;
+  user-select: none;
+}
+@media (min-width: 761px) and (max-width: 1040px) {
+  .topic-info:has(.site-demo) {
+    display: grid;
+    grid-template-columns: minmax(0, .72fr) minmax(0, 1fr);
+    row-gap: 20px;
+  }
+  .site-demo { grid-area: 1 / 1 / 3; width: 100%; }
+  .site-demo + .actions { flex-direction: row; }
+}
+@media (max-width: 760px) {
+  .site-demo { order: 0; align-self: center; width: min(100%, 318px, 42svh); }
+}
+@media (max-width: 760px) and (max-height: 680px) {
+  .topic-info:has(.site-demo) { padding-block: 16px; gap: 12px; }
+  .site-demo { width: min(100%, 38svh); }
+}
+@media (max-width: 370px) and (max-height: 680px) {
+  .site-demo + .actions { display: flex; margin-inline: -6px; gap: 6px; }
+  .site-demo + .actions .button { padding-inline: 6px; gap: 5px; }
+}
+@media (max-width: 760px) and (max-height: 540px) {
+  .site-demo { order: 1; }
+}
+
+/* Die SVG-Attribute zeigen bereits das fertige Bild, auch bei reduzierter
+   Bewegung. Nur im geöffneten Fach wird einmal vom Desktop dorthin animiert. */
+@media (prefers-reduced-motion: no-preference) {
+  .topic[open] .site-demo {
+    --fold: .84s 1.36s cubic-bezier(.65,0,.24,1) backwards;
+    --compare: .62s 2.26s cubic-bezier(.22,.74,.27,1) backwards;
+
+    & .build-title { animation: build .34s .22s ease-out backwards; }
+    & .build-copy { animation: build .34s .31s ease-out backwards; }
+    & .build-buttons { animation: build .34s .4s ease-out backwards; }
+    & .build-face { animation: build .46s .46s ease-out backwards; }
+
+    & .case { animation: narrow-case var(--fold); }
+    & .screen { animation: narrow-screen var(--fold); }
+    & .browser-bar { animation: browser-out .18s 1.28s backwards; }
+    & .phone-bar { animation: build .2s 2s backwards; }
+    & .reflow { animation: reflow var(--fold); }
+    & .brand-position { --wide: translate(18px, 28px); }
+    & .title-position { --wide: translate(20px, 66px); }
+    & .copy-position { --wide: translate(22px, 126px); }
+    & .buttons-position { --wide: translate(20px, 153px); }
+    & .face-position { --wide: translate(166px, 53px); }
+    & :is(.copy-position, .buttons-position) { animation-name: restack; }
+
+    & .demo-fold { animation: show-phone var(--compare); }
+    & .demo-desktop { animation: show-desktop var(--compare); }
+
+    /* WebKit animiert sonst zur Nullposition statt zum SVG-Attribut.
+       Auf dem Handy die Ziele aus dem SVG auch im Querformat als CSS setzen. */
+    @media (max-width: 760px), (pointer: coarse) and (max-height: 560px) {
+      & .brand-position { transform: translate(135px, 18px) scale(.63); }
+      & .title-position { transform: translate(136px, 43px) scale(.56); }
+      & .copy-position { transform: translate(143px, 79px) scale(.51); }
+      & .buttons-position { transform: translate(137px, 97px) scale(.58); }
+      & .face-position { transform: translate(130px, 115px) scale(.52); }
+      & .demo-fold { transform: translate(166px, 10px); }
+      & .demo-desktop { transform: translate(6px, 31px) scale(.78); }
+    }
+  }
+}
+@keyframes build { from { opacity: 0; transform: translateY(7px); } }
+@keyframes narrow-case { from { x: 0; width: 352px; rx: 12px; } }
+@keyframes narrow-screen { from { x: 4px; width: 344px; rx: 8px; } }
+@keyframes browser-out { from { opacity: 1; } }
+@keyframes reflow { from { transform: var(--wide); } }
+@keyframes restack {
+  from { transform: var(--wide); }
+  24%, 64% { opacity: 0; }
+}
+@keyframes show-phone { from { transform: translate(24px, 10px); } }
+@keyframes show-desktop {
+  from { opacity: 0; transform: translate(-12px, 34px) scale(.76); }
+}

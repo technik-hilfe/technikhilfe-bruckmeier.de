@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-500 0 2600 180" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Bad Füssing – St. Michael in Egglfing, Kurpark mit Brunnen und Pavillon</title>
+  <defs>
+    <linearGradient id="distance" x2="0" y2="1">
+      <stop stop-color="#153766"/>
+      <stop offset="1" stop-color="#142d53"/>
+    </linearGradient>
+    <linearGradient id="shore" x2="0" y2="1">
+      <stop stop-color="#112e55"/>
+      <stop offset="1" stop-color="#0c2145"/>
+    </linearGradient>
+    <g id="tree" stroke-width="1.8">
+      <path d="M-5-17Q-14-12-19-20Q-30-20-30-30Q-41-36-30-47Q-31-58-20-60Q-17-70-6-68Q4-83 16-69Q27-68 26-55Q41-49 32-35Q36-24 23-22Q19-12 5-18" fill="#122f58" stroke="#477cb7"/>
+      <path d="M-2 0L0-44M0-24L-16-37M0-31L13-46M-16-55Q-11-62-4-59M18-32Q24-32 24-40" stroke="#396494"/>
+    </g>
+    <g id="poplar" stroke="#4375ad" stroke-width="1.8">
+      <path d="M1-12C-20-8-16-46-11-56C-9-67-9-87 1-87C10-87 11-68 12-55C22-31 13-9 1-12Z" fill="#123058"/>
+      <path d="M0 0V-49M0-27L-6-36"/>
+    </g>
+    <g id="grove">
+      <use href="#tree" transform="translate(-59 0) scale(.64)"/>
+      <use href="#poplar" x="-31"/>
+      <use href="#tree" transform="scale(1.13)"/>
+      <use href="#tree" transform="translate(43 0) scale(.67)"/>
+    </g>
+    <g id="lamp">
+      <path d="M0 0V-48M-3-45H3M-3 0L-2-9H2L3 0" stroke="#739ed0" stroke-width="1.9"/>
+      <circle cy="-53" r="5.6" fill="#8bbce9"/>
+      <circle cy="-53" r="10" fill="#97d6ff" opacity=".12"/>
+    </g>
+    <g id="bench" stroke="#699acf" stroke-width="2">
+      <path d="M-21-19H21M-21-14H21M-24-8H24M-17 0V-19M17 0V-19"/>
+    </g>
+    <g id="house" stroke="#4778af" stroke-width="1.8" fill="#112d52">
+      <path d="M-35-23L-19-39H24L34-23M6-39V-46H12V-39M-31 0V-23H30V0"/>
+      <path d="M-21-14V-9M-11-14V-9M-1-14V-9M9-14V0M20-14V-9" stroke-width="3"/>
+    </g>
+    <path id="hedge" d="M-68 0Q-69-16-52-13Q-47-21-36-16Q-24-31-11-23Q-6-34 7-26Q22-32 28-18Q38-21 42-11Q59-19 64 0" stroke="#386495" stroke-width="1.6" fill="#10294d"/>
+  </defs>
+
+  <!-- Hinter den Dächern: das flache Inntal. -->
+  <path fill="url(#distance)" d="M-500 88Q-280 113-144 92T138 106Q252 119 410 98T706 108Q857 130 958 108T1195 99Q1336 122 1493 98T1770 103T2100 90V180H-500Z"/>
+  <path fill="#183f6d" d="M-500 124Q-350 111-149 128T181 123Q272 99 485 125Q571 114 724 128Q894 140 1077 117T1398 123Q1504 132 1643 114T2100 129V180H-500Z"/>
+
+  <g>
+    <use href="#grove" transform="translate(-211 146)"/>
+    <use href="#grove" transform="translate(-38 151) scale(1.19)"/>
+    <use href="#house" transform="translate(86 149) scale(1.2)"/>
+    <use href="#house" x="143" y="146"/>
+    <use href="#tree" transform="translate(37 150) scale(.8)"/>
+    <use href="#poplar" transform="translate(180 148) scale(.8)"/>
+    <use href="#tree" transform="translate(202 150) scale(1.17)"/>
+    <path d="M238 148V99H373V145M231 99L257 77H350L380 99ZM289 77V68H300V77M238 122H373M265 99V145M292 99V145M319 99V145M346 99V145" fill="#153359" stroke="#4778af" stroke-width="2"/>
+    <path d="M250 111H358M250 134H358" stroke="#527eae" stroke-width="5" stroke-dasharray="4 9.5"/>
+    <use href="#grove" transform="translate(394 149) scale(-1 1)"/>
+    <use href="#house" transform="translate(466 147) scale(.85)"/>
+    <use href="#tree" transform="translate(496 146) scale(.69)"/>
+  </g>
+
+  <!-- Die Zwiebelhaube auf dem Glockendach und das Giebelfenster von St. Michael. -->
+  <g stroke="#699acf" stroke-width="2" fill="#122e53">
+    <path d="M518 145V104L545 75H625L657 104V145M515 105L545 75L574 105H651M573 106V146"/>
+    <path d="M552 83H636M560 91H643M567 99H647" stroke="#2b5385" stroke-width="1.5"/>
+    <path d="M545 98V91M540 146V132Q545 122 550 132V146M527 130V117Q530 110 533 117V130M557 130V117Q560 110 563 117V130"/>
+    <circle cx="545" cy="111" r="5.2"/>
+    <path d="M590 146V63H617V144M587 64Q595 58 594 51H613Q612 58 620 64Z"/>
+    <path d="M595 51C584 39 591 32 599 28Q603 25 603.5 19Q604 25 608 28C616 32 623 39 612 51Z"/>
+    <path d="M603.5 19V6M599.5 11H607.5M595 53H612M599 89Q603.5 81 608 89V99H599ZM590 105H617M596 106V143M611 106V143"/>
+    <circle cx="603.5" cy="75" r="6.3" stroke="#8ab7df"/>
+    <path d="M603.5 71V75L607 77" stroke="#8ab7df" stroke-width="1.45"/>
+    <path d="M628 135V117Q631 109 634 117V135M642 135V117Q645 109 648 117V135"/>
+  </g>
+  <use href="#tree" transform="translate(663 147) scale(.72)"/>
+  <use href="#lamp" x="698" y="150"/>
+  <use href="#bench" transform="translate(728 149) scale(.8)"/>
+
+  <!-- Der Brunnen steht vor dieser Ebene, die Vögel fliegen dahinter. -->
+  <use href="#lamp" x="951" y="150"/>
+  <use href="#tree" transform="translate(980 146) scale(.55)"/>
+  <g transform="translate(1051 146)" stroke="#6496cb" stroke-width="2.25">
+    <path d="M-44 0V-43H44V0M-24-43V0M24-43V0M-44-17H44M-44-17L-24-2L0-17L24-2L44-17M-44-2L-24-17L0-2L24-17L44-2"/>
+    <path d="M-54-43Q-28-49-9-68H9Q28-49 54-43ZM-9-68V-77H9V-68M-14-77Q-4-80 0-88Q4-80 14-77Z" fill="#122e53"/>
+    <path d="M0-88V-92M-24-43L-4-68M24-43L4-68M-49-1H49M-52 4H52"/>
+  </g>
+  <use href="#grove" transform="translate(1165 145) scale(.89)"/>
+  <use href="#poplar" transform="translate(1210 146) scale(1.04)"/>
+  <use href="#house" transform="translate(1262 148) scale(1.16)"/>
+  <use href="#house" transform="translate(1336 147) scale(1.38)"/>
+  <use href="#grove" transform="translate(1447 146) scale(-1.16 1.16)"/>
+  <use href="#house" transform="translate(1531 146)"/>
+  <use href="#tree" transform="translate(1589 146) scale(1.25)"/>
+  <use href="#grove" transform="translate(1670 146) scale(.91)"/>
+  <use href="#grove" transform="translate(1870 146)"/>
+
+  <use href="#hedge" x="87" y="152"/>
+  <use href="#hedge" transform="translate(251 151) scale(.8)"/>
+  <use href="#hedge" x="418" y="149"/>
+  <use href="#hedge" transform="translate(496 149) scale(.59)"/>
+  <use href="#hedge" transform="translate(635 147) scale(.72)"/>
+  <use href="#hedge" transform="translate(1152 148) scale(1.08)"/>
+  <use href="#hedge" transform="translate(1309 146) scale(.58)"/>
+  <use href="#hedge" transform="translate(1492 145)"/>
+  <path d="M-500 150Q-271 139-119 147T204 146Q306 142 403 146T612 143Q671 142 723 149H968Q1045 143 1149 145T1432 142T1692 146T2100 150V180H-500Z" fill="url(#shore)"/>
+  <path d="M-35 147Q65 151 200 146T438 147Q518 149 609 143Q661 141 707 149H967Q1040 143 1152 145T1430 142Q1526 141 1640 146" stroke="#4675a9" stroke-width="2"/>
+  <path d="M98 157H246M293 155H353M445 159H518M562 152H612M696 157H803M838 157H963M778 165H882M1008 153H1102M1263 155H1383M1438 150H1518" stroke="#325a8b" stroke-width="2"/>
+</svg>

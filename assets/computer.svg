@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 200">
+  <defs>
+    <linearGradient id="glass" x2=".8" y2="1">
+      <stop stop-color="#4781ff"/><stop offset=".6" stop-color="#063de7"/><stop offset="1" stop-color="#07115c"/>
+    </linearGradient>
+    <linearGradient id="aqua" x2=".32" y2="1">
+      <stop stop-color="#0385ff"/><stop offset=".5" stop-color="#56e0ff"/><stop offset="1" stop-color="#1063ff"/>
+    </linearGradient>
+    <linearGradient id="silver">
+      <stop stop-color="#a8bbd8"/><stop offset=".15" stop-color="#e7f2ff"/><stop offset=".7" stop-color="#c1d5ef"/><stop offset="1" stop-color="#8095b9"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#8ca3c2"/><stop offset=".09" stop-color="#f8fcff"/><stop offset=".65" stop-color="#9daec6"/><stop offset=".7" stop-color="#fff"/><stop offset=".735" stop-color="#53698e"/><stop offset="1" stop-color="#9db0ca"/>
+    </linearGradient>
+    <filter id="soft" x="-35%" y="-120%" width="180%" height="340%"><feGaussianBlur stdDeviation="7"/></filter>
+    <pattern id="keys" width="10" height="6" patternUnits="userSpaceOnUse"><rect width="8.6" height="4.9" rx=".8" fill="#263853"/></pattern>
+    <clipPath id="screen"><rect width="155" height="96" rx="3"/></clipPath>
+  </defs>
+  <ellipse cx="124" cy="170" rx="92" ry="11" fill="#5683c4" opacity=".35" filter="url(#soft)" transform="rotate(5 124 170)"/>
+  <g transform="matrix(.98 .13 -.13 .97 73 17)">
+    <rect x="-6" y="-6" width="170" height="112" rx="8" fill="url(#edge)"/>
+    <rect x="-5" y="-5" width="166" height="111" rx="7" fill="#11213f"/>
+    <g clip-path="url(#screen)">
+      <path d="M0 0h155v96H0z" fill="url(#glass)"/>
+      <path d="M-20 0c45 92 69 5 146 56s48 78 48 78H-22Z" fill="url(#aqua)"/>
+      <path d="M-13 28C33 93 76 8 176 95v30H-10Z" fill="url(#glass)"/>
+      <path d="M-5 80C48 25 86 158 171 10v101H-5Z" fill="url(#aqua)"/>
+      <path d="M9 99C53 61 82 155 167 40v77H8Z" fill="url(#glass)"/>
+    </g>
+    <circle cx="78" cy="-2.5" r="1" fill="#526987"/>
+  </g>
+  <path d="M9 147v5q1 5 8 6l154 25q5 1 11-2l38-29 1-7Z" fill="url(#edge)"/>
+  <path d="m9 147 45-29 167 26-46 34Z" fill="url(#silver)" stroke="#d0dfef" stroke-linejoin="round"/>
+  <path d="m61 121 152 23-5 3-152-23Z" fill="#324664"/>
+  <g transform="matrix(.96 .15 -.84 .58 60 125)">
+    <rect width="150" height="28" rx="2" fill="url(#keys)"/>
+    <rect x="49" y="31" width="52" height="13" rx="2" fill="#c6d9ed" stroke="#90a5bf" stroke-width=".8"/>
+  </g>
+  <path d="m72 158 40 6-4 2-33-5Z" fill="#637795"/>
+</svg>

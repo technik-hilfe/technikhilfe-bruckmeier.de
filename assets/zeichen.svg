@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 58" fill="none">
+  <defs>
+    <linearGradient id="wave" x1="6" y1="18" x2="46" y2="42" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#02bbff"/>
+      <stop offset="1" stop-color="#155cff"/>
+    </linearGradient>
+  </defs>
+  <path fill="#115cf5" d="M6 22V10a8 8 0 0 1 8-8h36a8 8 0 0 1 8 8v14c-1.6 1.6-3.5 2.8-6 3.4V10a2 2 0 0 0-2-2H14a2 2 0 0 0-2 2v9.2A26 26 0 0 0 6 22Zm0 14.3a19 19 0 0 1 6-2.7V38a2 2 0 0 0 2 2h13.5c5.9 3.3 10.1 5 13.9 5.9H35V51h10a3 3 0 0 1 0 6H19a3 3 0 0 1 0-6h10v-5H14a8 8 0 0 1-8-8Z"/>
+  <path fill="url(#wave)" d="M1 31.7C11 18.5 23 19.2 35.8 26.4c11.1 6.3 17.4 7.5 27.1-.6-8.3 15.4-20.5 13.8-32.6 7.2C19.3 27 12 26.3 1 31.7Z"/>
+  <path fill="#08a7f5" d="M12 30.9c13.5-2.6 25.6 13.3 41.1 7.3-15 12.6-28.3-6.1-41.1-7.3Z"/>
+</svg>

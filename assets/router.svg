@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 200">
+  <defs>
+    <linearGradient id="rim" x2=".1" y2="1">
+      <stop stop-color="#fff"/><stop offset=".55" stop-color="#e7f0ff"/><stop offset="1" stop-color="#bbcde4"/>
+    </linearGradient>
+    <linearGradient id="side">
+      <stop stop-color="#a8bad4"/><stop offset=".08" stop-color="#e2ecfe"/><stop offset=".61" stop-color="#b0c5de"/><stop offset=".68" stop-color="#809cc1"/><stop offset=".92" stop-color="#a7bedb"/><stop offset="1" stop-color="#bacee4"/>
+    </linearGradient>
+    <linearGradient id="stick">
+      <stop stop-color="#92aacf"/><stop offset=".4" stop-color="#e5f1ff"/><stop offset=".73" stop-color="#fff"/><stop offset="1" stop-color="#b7cce3"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-130%" width="170%" height="370%"><feGaussianBlur stdDeviation="7"/></filter>
+    <pattern id="holes" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#6784a4"/></pattern>
+  </defs>
+  <ellipse cx="129" cy="164" rx="85" ry="10" fill="#3774c9" opacity=".35" filter="url(#soft)"/>
+  <g fill="url(#stick)" stroke="#c3d8ed" stroke-width=".65">
+    <rect x="68" y="41" width="12" height="79" rx="6" transform="rotate(-10 74 119)"/>
+    <rect x="202" y="35" width="12" height="90" rx="6" transform="rotate(9 208 125)"/>
+  </g>
+  <path d="m35 124 46-21 143 7-1 26q0 8-7 11l-50 22q-5 2-14 1L41 156q-9-2-9-10v-16Z" fill="url(#side)"/>
+  <path d="m36 139 118 15q6 .5 11-2l59-23" stroke="#7394bf" stroke-width="2" fill="none"/>
+  <path d="M38 124c-9 4-8 13 3 14l111 14q9 1 16-2l50-21c9-4 9-13-2-14L106 99q-9-1-18 2Z" fill="url(#rim)" stroke="#deebf9"/>
+  <path d="M80 130q-7-2 0-5l32-14q5-2 12-1l57 8q7 1-1 4l-32 15q-4 2-10 1Z" fill="#c4d6eb"/>
+  <path d="m170 156 44-18v6l-44 19Z" fill="url(#holes)"/>
+  <path d="m55 147 46 6" stroke="#1469ff" stroke-width="4" stroke-linecap="round" stroke-dasharray=".1 9"/>
+</svg>
